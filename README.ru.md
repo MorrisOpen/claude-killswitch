@@ -89,7 +89,7 @@ Claude Desktop запускает много вспомогательных пр
 ## Требования
 
 - Linux с systemd
-- Python 3.9 или новее
+- Python 3.11 или новее
 - GTK 4.12 или новее, libadwaita и PyGObject для окна
 - Mullvad VPN с утилитой командной строки `mullvad`
 
