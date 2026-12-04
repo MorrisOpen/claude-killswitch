@@ -87,7 +87,7 @@ starts in blocking mode.
 ## Requirements
 
 - Linux with systemd
-- Python 3.9 or newer
+- Python 3.11 or newer
 - GTK 4.12 or newer, libadwaita and PyGObject for the window
 - Mullvad VPN with the `mullvad` command-line tool
 
