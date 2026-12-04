@@ -1,0 +1,16 @@
+[Unit]
+Description=Claude Kill Switch (kills Claude when Mullvad blinks)
+StartLimitIntervalSec=0
+
+[Service]
+Type=notify
+NotifyAccess=main
+ExecStart=/usr/bin/python3 -I @PREFIX@/killswitch/daemon.py
+Restart=always
+RestartSec=1
+WatchdogSec=15
+KillMode=mixed
+TimeoutStopSec=3
+
+[Install]
+WantedBy=default.target

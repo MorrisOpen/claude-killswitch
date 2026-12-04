@@ -1,0 +1,47 @@
+# Maintainer: Morris <364120268+MorrisOpen at users dot noreply dot github dot com>
+
+pkgname=claude-killswitch
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="Closes Claude Desktop and Claude Code when the Mullvad VPN tunnel drops or reconnects"
+arch=('any')
+url="https://github.com/MorrisOpen/claude-killswitch"
+license=('MIT')
+depends=('python' 'python-gobject' 'gtk4' 'libadwaita' 'systemd')
+optdepends=('mullvad-vpn: the VPN this tool watches (or mullvad-vpn-bin)'
+            'libnotify: desktop notifications')
+install=claude-killswitch.install
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('SKIP')
+
+check() {
+  cd "$pkgname-$pkgver"
+  python -m unittest discover -s tests
+}
+
+package() {
+  cd "$pkgname-$pkgver"
+  local prefix=/usr/lib/$pkgname
+  local app_id=org.local.ClaudeKillSwitch
+
+  install -d "$pkgdir$prefix/killswitch"
+  install -m644 src/killswitch/*.py src/killswitch/style.css "$pkgdir$prefix/killswitch/"
+  python -m compileall -q -d "$prefix" "$pkgdir$prefix"
+
+  sed "s|@PREFIX@|$prefix|g" data/$pkgname.service.in \
+    | install -Dm644 /dev/stdin "$pkgdir/usr/lib/systemd/user/$pkgname.service"
+  sed "s|@PREFIX@|$prefix|g" data/$app_id.desktop.in \
+    | install -Dm644 /dev/stdin "$pkgdir/usr/share/applications/$app_id.desktop"
+
+  local size
+  for size in 16 24 32 48 64 128 256 512; do
+    install -Dm644 data/icons/$size/$app_id.png \
+      "$pkgdir/usr/share/icons/hicolor/${size}x${size}/apps/$app_id.png"
+  done
+
+  printf '#!/bin/sh\nexec /usr/bin/python3 -I %s/killswitch/ui.py "$@"\n' "$prefix" \
+    | install -Dm755 /dev/stdin "$pkgdir/usr/bin/$pkgname"
+
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+}

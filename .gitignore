@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.directory
+.idea/
+.vscode/
+*.swp
+
+# makepkg output
+packaging/arch/src/
+packaging/arch/pkg/
+packaging/arch/*.tar.gz
+packaging/arch/*.pkg.tar.*
+
+# local backup copy, not part of the project
+SourceCode.zip/

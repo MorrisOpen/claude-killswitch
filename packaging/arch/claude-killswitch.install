@@ -1,0 +1,12 @@
+# shellcheck shell=bash
+post_install() {
+  echo ">>> Start the service for your user:"
+  echo ">>>   systemctl --user enable --now claude-killswitch"
+  echo ">>> To also start it at boot, before login:"
+  echo ">>>   loginctl enable-linger \$USER"
+}
+
+post_upgrade() {
+  echo ">>> Restart the service to load the new version:"
+  echo ">>>   systemctl --user restart claude-killswitch"
+}

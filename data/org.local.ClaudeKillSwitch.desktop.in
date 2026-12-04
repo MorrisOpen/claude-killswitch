@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Kill Switch
+GenericName=Claude Kill Switch
+Comment=Closes every Claude app the moment Mullvad drops or reconnects
+Comment[ru]=Закрывает все приложения Claude при обрыве или переподключении Mullvad
+Exec=/usr/bin/python3 -I @PREFIX@/killswitch/ui.py
+Icon=org.local.ClaudeKillSwitch
+Terminal=false
+Categories=Network;Security;Utility;
+Keywords=claude;mullvad;vpn;killswitch;
+StartupNotify=true
+StartupWMClass=org.local.ClaudeKillSwitch
+SingleMainWindow=true
